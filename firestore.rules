@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /reservations/{reservationId} {
+      // Los clientes pueden enviar solicitudes nuevas, pero no leer ni modificar reservas.
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'passengerName', 'phone', 'serviceDate', 'pickupTime',
+          'tripType', 'pickupAddress', 'destinationAddress',
+          'passengers', 'luggage', 'youngChildren', 'status'
+        ]) &&
+        request.resource.data.passengerName is string &&
+        request.resource.data.passengerName.size() <= 100 &&
+        request.resource.data.phone is string &&
+        request.resource.data.phone.size() <= 30 &&
+        request.resource.data.pickupAddress is string &&
+        request.resource.data.pickupAddress.size() <= 250 &&
+        request.resource.data.destinationAddress is string &&
+        request.resource.data.destinationAddress.size() <= 250 &&
+        request.resource.data.passengers is int &&
+        request.resource.data.passengers >= 1 &&
+        request.resource.data.passengers <= 14 &&
+        request.resource.data.luggage is int &&
+        request.resource.data.luggage >= 0 &&
+        request.resource.data.luggage <= 30 &&
+        request.resource.data.youngChildren is int &&
+        request.resource.data.youngChildren >= 0 &&
+        request.resource.data.youngChildren <= 14 &&
+        request.resource.data.status == 'Pendiente';
+
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

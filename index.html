@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>ORION GROUP VIP TRANSFERS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">ORION <span>GROUP</span></div>
+    <div class="brand-subtitle">VIP TRANSFERS</div>
+    <a class="admin-link" href="#admin">Administración</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TRANSPORTE EJECUTIVO · ORLANDO, FLORIDA</p>
+      <h1>Su viaje comienza con<br><span>un servicio excepcional.</span></h1>
+      <p class="hero-copy">Solicite su transporte privado de manera rápida y sencilla.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow gold">RESERVACIONES</p>
+          <h2>Solicitar un viaje</h2>
+        </div>
+        <span class="secure-note">Solicitud en línea</span>
+      </div>
+
+      <form id="booking-form">
+        <div class="form-grid">
+          <label>Nombre y apellido
+            <input name="passengerName" autocomplete="name" required maxlength="100" placeholder="Nombre completo">
+          </label>
+          <label>Teléfono
+            <input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="Número de contacto">
+          </label>
+          <label>Correo electrónico
+            <input name="email" type="email" autocomplete="email" maxlength="120" placeholder="Correo (opcional)">
+          </label>
+          <label>Fecha del servicio
+            <input name="serviceDate" type="date" required>
+          </label>
+          <label>Hora de recogida
+            <input name="pickupTime" type="time" required>
+          </label>
+          <label>Tipo de viaje
+            <select name="tripType" id="trip-type">
+              <option value="one-way">Solo ida</option>
+              <option value="round-trip">Ida y vuelta</option>
+            </select>
+          </label>
+          <label class="full">Dirección de recogida
+            <input name="pickupAddress" id="pickup-address" required maxlength="250" placeholder="Dirección completa de recogida">
+          </label>
+          <label class="full">Destino
+            <input name="destinationAddress" id="destination-address" required maxlength="250" placeholder="Dirección completa de destino">
+          </label>
+          <label class="full">Parada adicional (opcional)
+            <input name="additionalStop" id="additional-stop" maxlength="250" placeholder="Dirección de una parada adicional">
+          </label>
+          <label>Número de pasajeros
+            <input name="passengers" type="number" min="1" max="14" value="1" required>
+          </label>
+          <label>Cantidad de equipajes
+            <input name="luggage" type="number" min="0" max="30" value="0" required>
+          </label>
+          <label>Niños menores de 8 años
+            <input name="youngChildren" type="number" min="0" max="14" value="0" required>
+          </label>
+          <label id="wait-field" class="hidden">Tiempo de espera (horas)
+            <input name="waitHours" type="number" min="0" max="24" value="0">
+          </label>
+        </div>
+
+        <div class="route-box">
+          <div>
+            <span class="route-label">DISTANCIA Y DURACIÓN</span>
+            <p id="route-summary">Se calcularán cuando se configure Google Maps.</p>
+          </div>
+          <button type="button" class="button button-outline" id="route-button">Calcular ruta</button>
+        </div>
+
+        <div class="estimate">
+          <div>
+            <span class="route-label">COTIZACIÓN PRELIMINAR</span>
+            <p id="estimate-note">La tarifa será confirmada por Orion Group.</p>
+          </div>
+          <strong id="estimate-price">Pendiente</strong>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" required>
+          <span>Confirmo que los datos proporcionados son correctos y autorizo que Orion Group me contacte sobre esta solicitud.</span>
+        </label>
+        <button class="button button-gold submit-button" type="submit">Enviar solicitud de reserva</button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="admin-panel panel" id="admin">
+      <p class="eyebrow gold">ACCESO RESTRINGIDO</p>
+      <h2>Administración</h2>
+      <p class="muted">Acceso reservado para personal autorizado. La cuenta debe configurarse en Firebase Authentication y recibir permisos administrativos.</p>
+      <form id="login-form" class="login-row">
+        <input name="adminEmail" type="email" placeholder="Correo administrativo" required>
+        <input name="adminPassword" type="password" placeholder="Contraseña" required>
+        <button class="button button-outline" type="submit">Iniciar sesión</button>
+      </form>
+      <p id="admin-message" class="form-message" role="status"></p>
+      <div id="admin-bookings"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand-mark">ORION <span>GROUP</span></div>
+    <p>VIP TRANSFERS · Servicio privado de transporte</p>
+    <p>WhatsApp Business: (707) 489-0802</p>
+    <small>La solicitud no constituye una reserva confirmada. El equipo de Orion Group confirmará disponibilidad y precio.</small>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
